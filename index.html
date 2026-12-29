@@ -18,6 +18,10 @@
 
   header{background:linear-gradient(135deg,#0f2a5a,#2f6df6 60%,#13b6c9);color:#fff;padding:46px 0 40px}
   h1{margin:0 0 10px;font-size:28px;letter-spacing:-.01em}
+  .page-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-bottom:12px}
+  .page-title h1{margin:0}
+  .page-title a{color:#12366b;background:#fff;text-decoration:none;font-weight:650;padding:7px 16px;border-radius:22px;font-size:14px}
+  .page-title a:hover{background:#e6f3ff}
   .sub{opacity:.93;font-size:15px;max-width:660px;margin:0}
   .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22)}
   .stats div{font-size:13px;opacity:.9}
@@ -72,7 +76,9 @@
 
 <header>
   <div class="wrap">
-    <h1>AI 学习站 · 产业研究文档库</h1>
+    <div class="page-title"><h1>AI 学习站 · 产业研究文档库</h1>
+      <a href="./daily-reviews/">每日复盘　→</a>
+    </div>
     <p class="sub">把产业资料、研报与讲解视频，整理成可反复阅读、图文并茂的学习 HTML，自动部署到 GitHub Pages。按专题分类归档，便于长期回看与检索。</p>
     <div class="stats">
       <div><b>11</b>篇学习文档</div>

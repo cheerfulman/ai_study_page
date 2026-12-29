@@ -6,6 +6,12 @@
 
 ---
 
+## 每日复盘
+
+[打开每日复盘](https://cheerfulman.github.io/ai_study_page/daily-reviews/) · [查看文件目录](./daily-reviews/)
+
+将可公开的单文件 HTML 按交易日命名，放入 `daily-reviews/YYYY-MM-DD.html`。目录按日期倒序展示，独立于产业研究文档计数。上传前检查隐私和链接，保留目录首页 `index.html`。
+
 ## 内容分类
 
 站点按**专题**归档，主页提供分类筛选（点击顶部标签即可只看某一专题）。

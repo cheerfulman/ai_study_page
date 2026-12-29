@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日复盘 · AI 学习站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#173947;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:940px;margin:auto;padding:30px 20px}a{color:#075c55;text-underline-offset:4px}
+header{margin:22px 0 30px;border-radius:18px;background:#173947;color:white;padding:28px 32px}
+h1,h2,p{margin:0}h1{font-size:32px}header p{color:#bceade;margin-top:8px}h2{font-size:21px}
+.row,form,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+input,button{font:inherit;color:inherit;background:white;border:1px solid #c9d7d6;border-radius:8px;padding:7px 11px}
+button{cursor:pointer;background:#075c55;color:white;border-color:#075c55}
+#list{margin:16px 0 25px}#list a,#list p{display:flex;align-items:center;justify-content:space-between;background:white;padding:18px 20px;border:1px solid #dee6e5;border-radius:12px;margin-bottom:9px;text-decoration:none}
+#list a:hover{border-color:#075c55}small,#list p{color:#4b626c}#msg{color:#9a422b}
+@media(max-width:540px){header{padding:20px}header p{font-size:14px}input,button{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← AI 学习站</a><a href="https://github.com/cheerfulman/ai_study_page/tree/main/daily-reviews">查看文件目录 ↗</a></nav>
+<header><h1>每日复盘</h1><p>01 大盘　 /　 02 题材　 /　 03 明日预测</p></header>
+<div class="row"><h2>交易日归档</h2><form id="lookup"><input type="date" aria-label="交易日期" required><button>按日期打开</button></form></div>
+<p id="msg" role="status"></p>
+<div id="list" aria-live="polite"><p>正在读取复盘目录…</p></div>
+<small>仅供学习与研究。次日判断以当时可见信息为依据，不构成投资建议。</small>
+</main>
+<script>
+const list=document.querySelector('#list'), msg=document.querySelector('#msg');
+function notice(text){const p=document.createElement('p');p.textContent=text;list.replaceChildren(p)}
+async function archive(){
+ try{
+  const r=await fetch('https://api.github.com/repos/cheerfulman/ai_study_page/git/trees/main?recursive=1');
+  if(!r.ok)throw Error();
+  const data=await r.json();
+  if(data.truncated)throw Error();
+  const files=data.tree.filter(f=>f.type==='blob'&&/^daily-reviews\/\d{4}-\d{2}-\d{2}\.html$/.test(f.path)).map(f=>f.path.split('/')[1]).sort().reverse();
+  if(!files.length)return notice('暂无已公开的复盘。发布后，最新交易日会显示在这里。');
+  list.replaceChildren();
+  for(const name of files){
+   const a=document.createElement('a'),b=document.createElement('b');a.href='./'+name;
+   b.textContent=name.slice(0,10);a.append(b,'查看复盘 →');list.append(a);
+  }
+ }catch{notice('暂时无法读取目录。可按日期打开，或从右上角查看文件目录。')}
+}
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();const day=document.querySelector('input').value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
+ const url='./'+day+'.html';
+ try{
+  const r=await fetch(url,{method:'HEAD'});
+  if(r.ok)location.assign(url);
+  else msg.textContent=r.status===404?'该交易日尚未发布复盘。':'暂时无法打开，请稍后再试。';
+ }catch{msg.textContent='请通过站点访问，或查看文件目录。'}
+};
+archive();
+</script>
+</body></html>
